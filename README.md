@@ -20,9 +20,11 @@ theta = -8.400e-09 C/m
 Cp = 2.878e-08 F
 f1 = 182.6 Hz
 |V0| = 0.112 V
-P = 0.06 uW
+P = 0.06 uW ``` 
 
-### 3.2 Идентификация гистерезиса (`python run_hysteresis.p`)
+### 3.2 Идентификация гистерезиса (`python run_hysteresis.py`)
+
+```text
 === Hysteresis (Section 3.2) ===
 initial guess: {'A': 0.1, 'beta': 0.13333333333333333, 'gamma': 0.06666666666666667, 'n': 1, 'd': 0.1}
 
