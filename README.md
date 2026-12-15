@@ -1,5 +1,5 @@
 # Piezoelasticity: numerical examples
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25252724.svg)](https://doi.org/10.5281/zenodo.25252724)
 Supplementary Python code for the paper **«Прикладные задачи пьезоупругости»** (A. R. Aliev).
 
 The repository reproduces the numerical examples of Section 3:
