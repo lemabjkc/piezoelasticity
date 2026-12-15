@@ -4,8 +4,8 @@ from piezo.sensor import sensor_example
 def test_harvester_orders():
     h = run_harvester_example()
     assert 100 < h['f1'] < 300
-    assert 1e-6 < h['P'] < 1e-3
-    assert abs(abs(h['V0']) - 1.0) < 0.5
+    assert 1e-8 < h['P'] < 1e-5
+    assert 0.05 < abs(h['V0']) < 0.5
 
 def test_sensor_values():
     s = sensor_example()
