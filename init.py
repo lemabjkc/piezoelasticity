@@ -1,1 +1,1 @@
-
+"""Piezoelasticity paper supplementary code."""
