@@ -1,7 +1,6 @@
 import numpy as np
 
 def beam_section(L, b, hs, hp, Es, Ep, rho_s, rho_p, e31, eps33, R=1e5):
-    """Параметры сечения и коэффициенты модального уравнения (статья, (16)-(18))."""
     Is = b * hs**3 / 12.0
     Ip = b * hp**3 / 12.0 + b * hp * ((hs + hp) / 2.0) ** 2
     EI = Es * Is + Ep * Ip
@@ -11,31 +10,26 @@ def beam_section(L, b, hs, hp, Es, Ep, rho_s, rho_p, e31, eps33, R=1e5):
     return dict(Is=Is, Ip=Ip, EI=EI, m=m, theta=theta, Cp=Cp)
 
 def first_frequency(EI, m, L, lam1=1.87510407):
-    """Первая частота консольной балки (статья, (15))."""
     w1 = (EI / m) ** 0.5 * (lam1 / L) ** 2
     return w1, w1 / (2.0 * np.pi)
 
 def mode_shape(x, L, lam):
-    """Ненормированная собственная форма консольной балки."""
     beta = lam / L
     sigma = (np.sinh(lam) - np.sin(lam)) / (np.cosh(lam) + np.cos(lam))
     return (np.cosh(beta * x) - np.cos(beta * x)
             - sigma * (np.sinh(beta * x) - np.sin(beta * x)))
 
 def mass_normalized_phi(x, L, lam, m):
-    """Собственная форма, нормированная условием m * int phi^2 dx = 1."""
     phi = mode_shape(x, L, lam)
     norm = np.sqrt(m * np.trapezoid(phi**2, x))
     return phi / norm
 
 def voltage_amplitude(w, chi1, F10, Cp, R, zeta1, w1):
-    """Амплитуда напряжения по (17) для первой моды."""
     denom = (1j * w * Cp + 1.0 / R) * (-w**2 + 1j * 2.0 * zeta1 * w1 * w + w1**2) \
             + 1j * w * chi1**2
     return 1j * w * chi1 * F10 / denom
 
 def power(V0, R):
-    """Средняя мощность на нагрузке (18)."""
     return abs(V0) ** 2 / (2.0 * R)
 
 def run_harvester_example():
